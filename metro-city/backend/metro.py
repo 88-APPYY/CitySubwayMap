@@ -218,18 +218,20 @@ async def plan_navigation(
                             all_polyline.append(polyline)
                     segment["walking"]["polyline"] = ";".join(all_polyline)
 
-                bus_list = seg.get("bus", [])
-                if bus_list:
-                    bus = bus_list[0] if isinstance(bus_list, list) else bus_list
-                    segment["bus"] = {
-                        "name": bus.get("name", ""),
-                        "type": bus.get("type", ""),
-                        "departure_stop": bus.get("departure_stop", ""),
-                        "arrival_stop": bus.get("arrival_stop", ""),
-                        "distance": bus.get("distance", "0"),
-                        "duration": bus.get("duration", "0"),
-                        "polyline": bus.get("polyline", ""),
-                    }
+                bus_data = seg.get("bus", {})
+                if bus_data:
+                    buslines = bus_data.get("buslines", [])
+                    if buslines and isinstance(buslines, list):
+                        bus = buslines[0]
+                        segment["bus"] = {
+                            "name": bus.get("name", ""),
+                            "type": bus.get("type", ""),
+                            "departure_stop": bus.get("departure_stop", ""),
+                            "arrival_stop": bus.get("arrival_stop", ""),
+                            "distance": bus.get("distance", "0"),
+                            "duration": bus.get("duration", "0"),
+                            "polyline": bus.get("polyline", ""),
+                        }
 
                 railway = seg.get("railway", {})
                 if railway and railway.get("name"):

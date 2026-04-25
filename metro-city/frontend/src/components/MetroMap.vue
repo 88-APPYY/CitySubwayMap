@@ -253,6 +253,12 @@ function parsePolyline(polylineStr) {
   return points
 }
 
+function isMetro(name) {
+  if (!name) return false
+  const metroKeywords = ['地铁', '号线', '轨道', '轨道交通', 'Line']
+  return metroKeywords.some(keyword => name.includes(keyword))
+}
+
 function drawNavPlan(data) {
   if (!mapInstance) return
   clearNavOverlays()
@@ -299,8 +305,8 @@ function drawNavPlan(data) {
       color = colors.walking
       polyline = seg.walking.polyline
     } else if (seg.bus && seg.bus.polyline) {
-      const isMetro = seg.bus.name?.includes('地铁') || seg.bus.name?.includes('号线')
-      color = isMetro ? colors.metro : colors.bus
+      const isMetroLine = isMetro(seg.bus.name)
+      color = isMetroLine ? colors.metro : colors.bus
       polyline = seg.bus.polyline
     } else if (seg.railway && seg.railway.polyline) {
       color = colors.railway
