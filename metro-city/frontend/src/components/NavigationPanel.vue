@@ -370,7 +370,9 @@ function formatDuration(sec) {
 }
 
 function isMetro(name) {
-  return name && (name.includes('地铁') || name.includes('号线') || name.includes('轨道'))
+  if (!name) return false
+  const metroKeywords = ['地铁', '号线', '轨道', '轨道交通', 'Line']
+  return metroKeywords.some(keyword => name.includes(keyword))
 }
 
 watch(() => props.showPanel, (val) => {
